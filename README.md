@@ -1,29 +1,55 @@
 ### Garden Planner
 
-This is a personal project to keep track of what is planted in different parts of my garden and plan for the coming season. For specifics on the plan for this project see my [planning doc](./docs/plan.md). 
+This is a personal project to keep track of what is planted in different parts of my garden and plan for the coming season. For specifics on the plan for this project see my [planning doc](./docs/plan.md).
 
 # Getting setup
 
-Assuming you have rails installed, run `bundle install`. 
-For Javascript dependencies run `yarn install`.
+Prerequisites: Ruby 3.3.5, Node.js 20, and PostgreSQL.
+
+Install backend and frontend dependencies:
+
+```sh
+bundle install
+npm install
+```
 
 # Database setup
 
-You'll need Postgres 14 installed. 
+Set up the database and optionally load sample data:
 
-Set up the database with `db:create` and `rake db:migrate`.
-For sample data run `rake db:seed`.
+```sh
+bundle exec rails db:create db:migrate
+bundle exec rails db:seed
+```
 
+# Running the servers
+
+Start the Rails API/app server and the Vite dev server in separate terminals:
+
+```sh
+# Terminal 1: Rails server (http://localhost:3000)
+bundle exec rails s
+
+# Terminal 2: Vite dev server (HMR & frontend assets)
+bin/vite dev
+```
+
+To build frontend assets for production:
+
+```sh
+npm run build
+```
 
 # Testing
 
-For backend, run
+For backend tests, run:
 
-```
-	rspec
+```sh
+bundle exec rspec
 ```
 
-For frontend, run 
-```
-	yarn test
+For frontend tests (Vitest), run:
+
+```sh
+npm test
 ```

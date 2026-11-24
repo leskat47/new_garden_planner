@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_30_204011) do
-
+ActiveRecord::Schema[7.2].define(version: 2021_10_30_204011) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -19,23 +18,23 @@ ActiveRecord::Schema.define(version: 2021_10_30_204011) do
   create_table "areas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "flower_characteristics", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "season"
     t.string "color"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "locations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
     t.uuid "area_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["area_id"], name: "index_locations_on_area_id"
   end
 
@@ -44,8 +43,8 @@ ActiveRecord::Schema.define(version: 2021_10_30_204011) do
     t.text "description"
     t.uuid "location_id", null: false
     t.uuid "plant_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["location_id"], name: "index_plantings_on_location_id"
     t.index ["plant_id"], name: "index_plantings_on_plant_id"
   end
@@ -55,8 +54,8 @@ ActiveRecord::Schema.define(version: 2021_10_30_204011) do
     t.string "exposure"
     t.string "moisture"
     t.string "description"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.uuid "flower_characteristics_id"
     t.index ["flower_characteristics_id"], name: "index_plants_on_flower_characteristics_id"
   end

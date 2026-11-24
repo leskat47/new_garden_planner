@@ -1,13 +1,13 @@
 import React from "react";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Areas from '../components/Areas';
 import Plants from '../components/plants/Plants';
 
 export default (
   <Router>
-    <Switch>
-      <Route path="/" exact component={Areas} />
-      <Route path="/plants" exact component={Plants} />
-    </Switch>
+    <Routes>
+      <Route path="/" element={<Areas />} />
+      <Route path="/plants" element={<Plants />} />
+    </Routes>
   </Router>
 );

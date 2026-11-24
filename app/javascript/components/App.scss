@@ -1,5 +1,5 @@
-@import '../styles/typography';
-@import '../styles/tables';
+@use '../styles/typography' as *;
+@use '../styles/tables';
 
 $icon-size: 24px; 
 $medium-blue: #3c52ff;
@@ -8,12 +8,13 @@ $dark-green: #009b29;
 $white: #fff;
 
 body {
+  overscroll-behavior: none;
   header {
     position: sticky;
     top: 0;
     z-index: 1;
     padding: 0 2.5rem;
-    line-height: 2.5rem;
+    line-height: 2.3rem;
     background: $medium-blue;
     display: flex;
     align-items: center;
@@ -32,10 +33,16 @@ body {
 
   main {
     padding: 3.5rem;
+    background-image: url('../../assets/images/leaves_bg.jpg');
+    background-size: cover;
+    height: 100vh;
+    background-attachment: fixed;
     .ant-table-thead > tr > th {
       color: $dark-green;
     }
   }
+
+
 
   a:hover {
     background-color: $dark-green;

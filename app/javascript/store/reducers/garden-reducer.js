@@ -1,6 +1,6 @@
 import ACTIONS from '../actions/actionTypes';
 import normalizeData from './normalizer';
-import produce from 'immer'
+import { produce } from 'immer'
 
 const initialState = {};
 

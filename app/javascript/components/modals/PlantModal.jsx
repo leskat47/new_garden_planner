@@ -10,7 +10,7 @@ function PlantModal({handleFinish, handleCancel, visible}){
   }
 
   return (
-      <Modal title="Add New Plant ..." visible={visible} data-testid='add-plant-modal' onCancel={() => handleCancel(form)} footer={null}>
+      <Modal title="Add New Plant ..." open={visible} data-testid='add-plant-modal' onCancel={() => handleCancel(form)} footer={null}>
         <Form form={form} layout="vertical" onFinish={onFinish}>
           <Form.Item name="name" label="Name" rules={[{ required: true, message: "Please input your plant name" }]}>
             <Input placeholder="Input your plant name" />

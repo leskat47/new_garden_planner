@@ -11,7 +11,7 @@ function PlantingModal({handleFinish, handleCancel, visible, formOptions}){
   }
 
   return (
-      <Modal title="Add New Planting..." visible={visible} data-testid='add-plant-modal' onCancel={() => handleCancel(form)} footer={null}>
+      <Modal title="Add New Planting..." open={visible} data-testid='add-plant-modal' onCancel={() => handleCancel(form)} footer={null}>
         <Form form={form} layout="vertical" onFinish={onFinish}>
           <Form.Item
             name="date_planted"

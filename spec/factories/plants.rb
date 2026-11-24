@@ -4,9 +4,9 @@ require 'faker'
 
 FactoryBot.define do
   factory :plant, class: 'Plant' do
-    name { Faker::String.random(length: [0, 6]) }
-    exposure { Faker::String.random(length: [0, 6]) }
-    moisture { Faker::String.random(length: [0, 6]) }
-    description { Faker::String.random(length: [0, 6]) }
+    name { Faker::Alphanumeric.alpha(number: 6) }
+    exposure { Faker::Alphanumeric.alpha(number: 6) }
+    moisture { Faker::Alphanumeric.alpha(number: 6) }
+    description { Faker::Alphanumeric.alpha(number: 6) }
   end
 end
