@@ -1,64 +1,82 @@
 @use '../styles/typography' as *;
 @use '../styles/tables';
 
-$icon-size: 24px; 
-$medium-blue: #3c52ff;
-$light-green: #d0ffd0;
-$dark-green: #009b29;
+$icon-size: 24px;
+$deep-teal: #1B676B;
+$garden-green: #519548;
+$leaf-green: #88C425;
+$lime-accent: #BEF202;
+$mint-cream: #EAFDE6;
 $white: #fff;
 
 body {
   overscroll-behavior: none;
+  background-color: $mint-cream;
+  color: $deep-teal;
+
   header {
     position: sticky;
     top: 0;
     z-index: 1;
     padding: 0 2.5rem;
     line-height: 2.3rem;
-    background: $medium-blue;
+    background: $deep-teal;
+    border-bottom: 3px solid $leaf-green;
     display: flex;
     align-items: center;
-      a.nav {
-        @include title-text;
-        color: white;
-        display: block;
-        height: 100%;
-        padding: 1rem;
-        &.selected {
-          background: $light-green;
-          color: $medium-blue;
-        }
+
+    a.nav {
+      @include title-text;
+      color: $mint-cream;
+      display: block;
+      height: 100%;
+      padding: 1rem;
+      text-decoration: none;
+
+      &.selected {
+        background: $mint-cream;
+        color: $deep-teal;
+        border-bottom: 3px solid $lime-accent;
       }
+
+      &:hover {
+        background-color: $garden-green;
+        color: $white;
+      }
+    }
   }
 
   main {
     padding: 3.5rem;
     background-image: url('../../assets/images/leaves_bg.jpg');
     background-size: cover;
-    height: 100vh;
+    min-height: 100vh;
     background-attachment: fixed;
+
+    h1, h2, h3 {
+      color: $deep-teal;
+    }
+
     .MuiTableHead-root .MuiTableCell-head {
-      color: $dark-green;
+      color: $deep-teal;
+      background-color: $mint-cream;
       font-weight: 600;
     }
   }
 
-
-
   a:hover {
-    background-color: $dark-green;
+    background-color: $garden-green;
     color: $white;
   }
 }
-
 
 .flower-icon {
   height: $icon-size;
 }
 
-
 .loading {
   font-size: 2em;
   padding: 2em;
   text-align: center;
+  color: $deep-teal;
 }
