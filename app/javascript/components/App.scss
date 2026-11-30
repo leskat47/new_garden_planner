@@ -37,8 +37,9 @@ body {
     background-size: cover;
     height: 100vh;
     background-attachment: fixed;
-    .ant-table-thead > tr > th {
+    .MuiTableHead-root .MuiTableCell-head {
       color: $dark-green;
+      font-weight: 600;
     }
   }
 
@@ -47,12 +48,6 @@ body {
   a:hover {
     background-color: $dark-green;
     color: $white;
-  }
-
-  .ant-pagination-item-active a {
-    &:hover {
-      color: $white;
-    }
   }
 }
 

@@ -10,11 +10,13 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
     "@rails/actioncable": "^7.2.0",
     "@rails/activestorage": "^7.2.0",
     "@rails/ujs": "^7.1.0",
     "@reduxjs/toolkit": "^2.5.0",
-    "antd": "^5.24.0",
     "immer": "^10.1.1",
     "keymirror": "^0.1.1",
     "normalizr": "^3.6.2",

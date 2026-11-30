@@ -1,53 +1,93 @@
-import React from "react";
+import React, { useState } from "react";
 import PropTypes from 'prop-types';
-import { Button, Form, Input, Modal, Select, DatePicker } from "antd";
-const { Option } = Select;
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+} from "@mui/material";
 
-function PlantingModal({handleFinish, handleCancel, visible, formOptions}){
-  const [form] = Form.useForm();
+const INITIAL_VALUES = {
+  date_planted: "",
+  plant_id: "",
+  description: "",
+};
 
-  const onFinish = (values) => {
-    handleFinish(values, form);
-  }
+function PlantingModal({ handleFinish, handleCancel, visible, formOptions }) {
+  const [values, setValues] = useState(INITIAL_VALUES);
+
+  const resetForm = () => setValues(INITIAL_VALUES);
+
+  const handleChange = (field) => (event) => {
+    setValues((prev) => ({ ...prev, [field]: event.target.value }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    handleFinish(values, resetForm);
+  };
 
   return (
-      <Modal title="Add New Planting..." open={visible} data-testid='add-plant-modal' onCancel={() => handleCancel(form)} footer={null}>
-        <Form form={form} layout="vertical" onFinish={onFinish}>
-          <Form.Item
-            name="date_planted"
-            label="Planting Date"
-            rules={[{ required: true, message: "Please input the date planted" }]}>
-            <DatePicker />
-          </Form.Item>
-
-          <Form.Item
-            name="plant_id"
-            label="Plant"
-            rules={[{ required: true, message: "Please input the plant name" }]}>
-            <Select
-              placeholder="Select plant name"
-              allowClear
+    <Dialog
+      open={visible}
+      onClose={() => handleCancel(resetForm)}
+      data-testid="add-plant-modal"
+      fullWidth
+      maxWidth="sm"
+    >
+      <DialogTitle>Add New Planting...</DialogTitle>
+      <DialogContent>
+        <form onSubmit={handleSubmit}>
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            <TextField
+              label="Planting Date"
+              type="date"
+              value={values.date_planted}
+              onChange={handleChange("date_planted")}
+              slotProps={{ inputLabel: { shrink: true } }}
+              required
+              fullWidth
+            />
+            <FormControl fullWidth required>
+              <InputLabel id="planting-plant-label">Plant</InputLabel>
+              <Select
+                labelId="planting-plant-label"
+                label="Plant"
+                value={values.plant_id}
+                onChange={handleChange("plant_id")}
+              >
+                {formOptions.plantOption.map((plant) => (
+                  <MenuItem key={plant.key || plant.id} value={plant.id}>
+                    {plant.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <TextField
+              label="Description"
+              placeholder="Plant description"
+              value={values.description}
+              onChange={handleChange("description")}
+              required
+              fullWidth
+            />
+            <Button
+              type="submit"
+              variant="contained"
+              data-testid="add-plant-submit"
             >
-            {formOptions.plantOption.map( plant => (
-                <Option key={plant.key} value={plant.id}>{plant.name}</Option>
-            ))}
-            </Select>
-          </Form.Item>
-
-          <Form.Item
-            name="description"
-            label="Description"
-            rules={[{ required: true, message: "Please input a description" }]}>
-            <Input  placeholder="Plant description" />
-          </Form.Item>
-
-          <Form.Item>
-            <Button type="primary" data-testid='add-plant-submit' htmlType="submit">
               Submit
             </Button>
-          </Form.Item>
-        </Form>
-      </Modal>
+          </Stack>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 

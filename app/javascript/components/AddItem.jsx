@@ -1,16 +1,22 @@
 import React, { useState } from "react";
 import PropTypes from 'prop-types';
-import { Button } from "antd";
+import Button from "@mui/material/Button";
 
+function AddItem({ addAction, successAction, buttonText, modalForm, formOptions }) {
+  const [visible, setVisibility] = useState(false);
 
-function AddItem({addAction, successAction, buttonText, modalForm, formOptions}){
-  const [ visible, setVisibility ] = useState(false);
-
-  const handleFinish = (values,form) => {
-    const onSuccess = (result=null) => {
-      handleCancel(form);
-      successAction(result);
+  const handleCancel = (resetForm) => {
+    setVisibility(false);
+    if (typeof resetForm === 'function') {
+      resetForm();
     }
+  };
+
+  const handleFinish = (values, resetForm) => {
+    const onSuccess = (result = null) => {
+      handleCancel(resetForm);
+      successAction(result);
+    };
     addAction(values, onSuccess);
   };
 
@@ -18,17 +24,12 @@ function AddItem({addAction, successAction, buttonText, modalForm, formOptions})
     setVisibility(true);
   };
 
-  const handleCancel = (form) => {
-    setVisibility(false);
-    form.resetFields();
-  };
-
   return (
     <>
-      <Button type="primary" data-testid="add-item" onClick={showModal}>
+      <Button variant="contained" data-testid="add-item" onClick={showModal} sx={{ mt: 2 }}>
         {buttonText}
       </Button>
-      { modalForm({handleFinish, handleCancel, visible, formOptions}) }
+      {modalForm({ handleFinish, handleCancel, visible, formOptions })}
     </>
   );
 }

@@ -1,6 +1,11 @@
 import React from "react";
+import CssBaseline from "@mui/material/CssBaseline";
 import Routes from "../routes/index";
-import "antd/dist/reset.css";
 import './App.scss';
 
-export default () => <>{Routes}</>;
+export default () => (
+  <>
+    <CssBaseline />
+    {Routes}
+  </>
+);

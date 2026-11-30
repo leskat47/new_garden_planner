@@ -12,12 +12,12 @@ describe('Plant modal tests', () => {
       />
     );
 
-    const nameInput = screen.getByLabelText('Name');
-    const exposureInput = screen.getByLabelText('Exposure');
-    const moistureInput = screen.getByLabelText('Moisture');
-    const foliageColorInput = screen.getByLabelText('Foliage Color');
-    const floweringCheckbox = screen.getByLabelText('Flowering');
-    const descriptionInput = screen.getByLabelText('Description');
+    const nameInput = screen.getByLabelText(/^Name/i);
+    const exposureInput = screen.getByLabelText(/^Exposure/i);
+    const moistureInput = screen.getByLabelText(/^Moisture/i);
+    const foliageColorInput = screen.getByLabelText(/^Foliage Color/i);
+    const floweringCheckbox = screen.getByLabelText(/^Flowering/i);
+    const descriptionInput = screen.getByLabelText(/^Description/i);
 
     fireEvent.change(nameInput, { target: { value: 'A' } });
     expect(nameInput.value).toBe('A');
@@ -30,14 +30,14 @@ describe('Plant modal tests', () => {
     fireEvent.change(descriptionInput, { target: { value: 'D' } });
     expect(descriptionInput.value).toBe('D');
 
-    expect(screen.queryByLabelText('Flower Season')).toBeNull();
-    expect(screen.queryByLabelText('Flower Color')).toBeNull();
+    expect(screen.queryByLabelText(/^Flower Season/i)).toBeNull();
+    expect(screen.queryByLabelText(/^Flower Color/i)).toBeNull();
 
     fireEvent.click(floweringCheckbox);
     expect(floweringCheckbox.checked).toBe(true);
 
-    const flowerSeasonInput = screen.getByLabelText('Flower Season');
-    const flowerColorInput = screen.getByLabelText('Flower Color');
+    const flowerSeasonInput = screen.getByLabelText(/^Flower Season/i);
+    const flowerColorInput = screen.getByLabelText(/^Flower Color/i);
     fireEvent.change(flowerSeasonInput, { target: { value: 'Spring' } });
     expect(flowerSeasonInput.value).toBe('Spring');
     fireEvent.change(flowerColorInput, { target: { value: 'Pink' } });
