@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  resources :flower_characteristics
-
   namespace :api do
     namespace :v1 do
       resources :areas, only: [:index]

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2021_10_30_204011) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_29_184800) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -18,13 +18,6 @@ ActiveRecord::Schema[7.2].define(version: 2021_10_30_204011) do
   create_table "areas", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "flower_characteristics", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.string "season"
-    t.string "color"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -56,12 +49,13 @@ ActiveRecord::Schema[7.2].define(version: 2021_10_30_204011) do
     t.string "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.uuid "flower_characteristics_id"
-    t.index ["flower_characteristics_id"], name: "index_plants_on_flower_characteristics_id"
+    t.boolean "flowering", default: false, null: false
+    t.string "flower_season"
+    t.string "flower_color"
+    t.string "foliage_color"
   end
 
   add_foreign_key "locations", "areas"
   add_foreign_key "plantings", "locations"
   add_foreign_key "plantings", "plants"
-  add_foreign_key "plants", "flower_characteristics", column: "flower_characteristics_id"
 end

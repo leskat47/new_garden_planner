@@ -64,7 +64,8 @@ module Api
       end
 
       def plant_params
-        params.permit(:name, :exposure, :moisture, :description)
+        params.permit(:name, :exposure, :moisture, :description,
+                      :flowering, :flower_season, :flower_color, :foliage_color)
       end
     end
   end

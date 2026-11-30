@@ -9,7 +9,7 @@ function NewPlant({reloadPlants}) {
     <AddItem
       addAction={addPlant}
       successAction={reloadPlants}
-      buttonText="Create new plant +"
+      buttonText="Add new plant +"
       modalForm={PlantModal}
     />
   );

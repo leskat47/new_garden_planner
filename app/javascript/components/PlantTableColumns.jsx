@@ -22,6 +22,27 @@ function PlantTableColumns({delete_text, onDelete}) {
       sorter: (a, b) => a.moisture.localeCompare(b.moisture),
     },
     {
+      title: "Foliage Color",
+      dataIndex: "foliage_color",
+      key: "foliage_color",
+    },
+    {
+      title: "Flowering",
+      dataIndex: "flowering",
+      key: "flowering",
+      render: (flowering) => (flowering ? "Yes" : "No"),
+    },
+    {
+      title: "Flower Season",
+      dataIndex: "flower_season",
+      key: "flower_season",
+    },
+    {
+      title: "Flower Color",
+      dataIndex: "flower_color",
+      key: "flower_color",
+    },
+    {
       title: "Description",
       dataIndex: "description",
       key: "description",

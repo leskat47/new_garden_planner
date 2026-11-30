@@ -29,6 +29,10 @@ function PlantTable({plantingIds, locationId, plantingList}) {
       id: plantingId,
       exposure: plant.exposure,
       moisture: plant.moisture,
+      foliage_color: plant.foliage_color,
+      flowering: plant.flowering,
+      flower_season: plant.flower_season,
+      flower_color: plant.flower_color,
       description: plant.description
     };
   });
