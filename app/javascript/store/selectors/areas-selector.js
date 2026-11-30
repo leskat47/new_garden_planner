@@ -1,1 +1,0 @@
-export default (state) => state.garden && state.garden.areas || null;

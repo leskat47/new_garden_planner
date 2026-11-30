@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: new URL('./setUpTests.js', import.meta.url).pathname,
+    setupFiles: new URL('./setUpTests.ts', import.meta.url).pathname,
     css: false,
   },
 })
