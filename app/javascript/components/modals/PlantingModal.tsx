@@ -116,7 +116,6 @@ function PlantingModal({
               placeholder="Plant description"
               value={values.description}
               onChange={handleTextChange('description')}
-              required
               fullWidth
             />
             <Button

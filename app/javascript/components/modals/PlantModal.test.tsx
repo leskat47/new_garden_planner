@@ -39,13 +39,20 @@ describe('Plant modal tests', () => {
     fireEvent.click(floweringCheckbox);
     expect(floweringCheckbox.checked).toBe(true);
 
-    const flowerSeasonInput =
-      screen.getByLabelText<HTMLInputElement>(/^Flower Season/i);
+    const flowerSeasonSelect = screen.getByLabelText(/^Flower Season/i);
+    fireEvent.mouseDown(flowerSeasonSelect);
+    fireEvent.click(screen.getByText('spring'));
+    fireEvent.click(screen.getByText('summer'));
+    expect(flowerSeasonSelect.textContent).toContain('spring, summer');
+
     const flowerColorInput =
       screen.getByLabelText<HTMLInputElement>(/^Flower Color/i);
-    fireEvent.change(flowerSeasonInput, { target: { value: 'Spring' } });
-    expect(flowerSeasonInput.value).toBe('Spring');
-    fireEvent.change(flowerColorInput, { target: { value: 'Pink' } });
-    expect(flowerColorInput.value).toBe('Pink');
+    fireEvent.mouseDown(flowerColorInput);
+    expect(screen.getByText('blue')).toBeTruthy();
+    expect(screen.getByText('yellow')).toBeTruthy();
+
+    fireEvent.change(flowerColorInput, { target: { value: 'coral' } });
+    fireEvent.click(screen.getByText('Add "coral"'));
+    expect(flowerColorInput.value).toBe('coral');
   });
 });
