@@ -73,5 +73,31 @@ RSpec.describe "Plants", type: :request do
         expect(body['flower_color']).to eq('pink')
       end
     end
+  end
+
+  describe 'PATCH plant' do
+    let!(:plant) { FactoryBot.create(:plant) }
+
+    it 'updates a plant' do
+      patch api_v1_plant_path(plant.id), params: {
+        name: 'Updated Rose',
+        exposure: 'full sun',
+        moisture: 'moderate',
+        foliage_color: 'dark green',
+        flowering: true,
+        flower_season: 'summer',
+        flower_color: 'red',
+        description: 'updated description'
+      }
+      body = JSON.parse(response.body)
+      aggregate_failures do
+        expect(response).to have_http_status(:ok)
+        expect(body['name']).to eq('Updated Rose')
+        expect(body['foliage_color']).to eq('dark green')
+        expect(body['flowering']).to eq(true)
+        expect(body['flower_season']).to eq('summer')
+        expect(body['flower_color']).to eq('red')
+      end
+    end
   end  
 end

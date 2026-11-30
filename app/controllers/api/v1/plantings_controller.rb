@@ -18,6 +18,14 @@ module Api
       def edit
       end
 
+      def update
+        if @planting.update(planting_params)
+          render json: @planting.to_json(include: ['plant', 'area'])
+        else
+          render json: @planting.errors, status: :unprocessable_entity
+        end
+      end
+
       def destroy
         id = @planting.id
         @planting.destroy

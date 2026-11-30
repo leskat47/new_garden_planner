@@ -48,4 +48,25 @@ RSpec.describe "Plantings", type: :request do
     end
 
   end
+
+  describe "PATCH planting" do
+    it "updates a planting" do
+      planting = FactoryBot.create(:planting, location: location, plant: plant)
+      new_plant = FactoryBot.create(:plant)
+
+      patch api_v1_location_planting_path(location.id, planting.id), params: {
+        date_planted: '2022-05-15',
+        description: 'updated planting notes',
+        plant_id: new_plant.id
+      }
+      body = JSON.parse(response.body)
+
+      aggregate_failures do
+        expect(response).to have_http_status(:success)
+        expect(body['date_planted']).to eq('2022-05-15')
+        expect(body['description']).to eq('updated planting notes')
+        expect(body['plant_id']).to eq(new_plant.id)
+      end
+    end
+  end
 end

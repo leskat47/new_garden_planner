@@ -1,14 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, connect } from 'react-redux';
 import type { Dispatch } from 'redux';
 import AppLayout from '../AppLayout';
 import NewPlant from './NewPlant';
 import PlantDataTable from '../PlantDataTable';
+import PlantModal from '../modals/PlantModal';
 import loadPlants from '../../effects/load_plants';
 import plantsSelector from '../../store/selectors/plants-selector';
 import loadingSelector from '../../store/selectors/loading-selector';
-import { deletePlant } from '../../api/plants';
-import type { Plant, RootState } from '../../types/models';
+import { deletePlant, updatePlant } from '../../api/plants';
+import type { Plant, PlantFormValues, RootState } from '../../types/models';
 
 interface PlantsProps {
   plants: Plant[];
@@ -18,6 +19,8 @@ interface PlantsProps {
 
 function Plants({ plants, loading }: PlantsProps): React.ReactElement {
   const dispatch = useDispatch();
+  const [editingPlant, setEditingPlant] = useState<Plant | null>(null);
+
   useEffect(() => {
     if (!plants.length && !loading) {
       loadPlants()(dispatch);
@@ -26,6 +29,14 @@ function Plants({ plants, loading }: PlantsProps): React.ReactElement {
 
   const reloadPlants = () => {
     loadPlants()(dispatch);
+  };
+
+  const handleEditSubmit = (values: PlantFormValues) => {
+    if (!editingPlant) return;
+    updatePlant(editingPlant.id, values, () => {
+      setEditingPlant(null);
+      reloadPlants();
+    });
   };
 
   return (
@@ -37,9 +48,16 @@ function Plants({ plants, loading }: PlantsProps): React.ReactElement {
         onDelete={(id) => {
           deletePlant(id, reloadPlants);
         }}
+        onEdit={(plant) => setEditingPlant(plant)}
         pageSize={10}
       />
       <NewPlant reloadPlants={reloadPlants} />
+      <PlantModal
+        visible={Boolean(editingPlant)}
+        initialValues={editingPlant}
+        handleCancel={() => setEditingPlant(null)}
+        handleFinish={handleEditSubmit}
+      />
     </AppLayout>
   );
 }

@@ -16,6 +16,27 @@ export const addPlantingRequest = (locationId: string | number) => {
   };
 };
 
+interface UpdatePlantingParams {
+  locationId: string | number;
+  id: string | number;
+  values: PlantingFormValues;
+  successAction: (response: unknown) => void;
+}
+
+export const updatePlanting = ({
+  locationId,
+  id,
+  values,
+  successAction,
+}: UpdatePlantingParams): void => {
+  apiRequest({
+    method: 'PATCH',
+    url: routes.UPDATE_PLANTING(locationId, id),
+    successAction,
+    body: JSON.stringify(values),
+  });
+};
+
 interface DeletePlantingParams {
   locationId: string | number;
   id: string | number;

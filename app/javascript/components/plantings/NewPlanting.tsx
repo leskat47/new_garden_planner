@@ -35,7 +35,7 @@ function NewPlanting({
     <AddItem<PlantingFormValues, PlantingModalOptions>
       addAction={addPlantingRequest(locationId)}
       successAction={successAction}
-      buttonText="Create new planting +"
+      buttonText="Add new planting"
       modalForm={(props) => <PlantingModal {...props} />}
       formOptions={{ plantOption: plants }}
     />

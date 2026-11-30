@@ -64,4 +64,25 @@ describe('Plants tests', () => {
     fireEvent.click(addButton);
     expect(screen.queryByTestId('add-plant-modal')).toBeTruthy();
   });
+
+  it('opens actions menu and loads plant data when Edit plant is clicked', () => {
+    render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <Plants />
+        </MemoryRouter>
+      </Provider>);
+
+    const actionButtons = screen.getAllByLabelText('plant actions');
+    fireEvent.click(actionButtons[0]);
+
+    expect(screen.getByText('Edit')).toBeTruthy();
+    expect(screen.getByText('Delete')).toBeTruthy();
+
+    fireEvent.click(screen.getByText('Edit'));
+
+    expect(screen.getByText('Edit')).toBeTruthy();
+    expect(screen.getByLabelText<HTMLInputElement>(/^Name/i).value).toBe('Azalea');
+    expect(screen.getByLabelText<HTMLInputElement>(/^Exposure/i).value).toBe('sun');
+  });
 });

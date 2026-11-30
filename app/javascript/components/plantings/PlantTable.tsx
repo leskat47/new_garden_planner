@@ -1,23 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import PlantDataTable from '../PlantDataTable';
 import NewPlanting from './NewPlanting';
+import PlantingModal from '../modals/PlantingModal';
 import ACTIONS from '../../store/actions/actionTypes';
-import { deletePlanting } from '../../api/plantings';
-import type { Plant, Planting, RootState } from '../../types/models';
+import { deletePlanting, updatePlanting } from '../../api/plantings';
+import loadAreas from '../../effects/load_areas';
+import plantsSelector from '../../store/selectors/plants-selector';
+import type {
+  Plant,
+  Planting,
+  PlantingFormValues,
+  RootState,
+} from '../../types/models';
 
 interface PlantTableProps {
   plantingIds?: Array<string | number>;
   locationId: string;
   plantingList?: Record<string, Planting>;
+  plants: Plant[];
 }
 
 function PlantTable({
   plantingIds,
   locationId,
   plantingList,
+  plants,
 }: PlantTableProps): React.ReactElement {
   const dispatch = useDispatch();
+  const [editingPlanting, setEditingPlanting] = useState<Planting | null>(null);
+
   const updatePlantings = ({ id }: { id: string | number }) => {
     dispatch({ type: ACTIONS.REMOVE_PLANTING, data: { id, locationId } });
   };
@@ -42,6 +54,26 @@ function PlantTable({
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
+  const handleEditRow = (row: Plant) => {
+    const planting = plantingList?.[String(row.id)];
+    if (planting) {
+      setEditingPlanting(planting);
+    }
+  };
+
+  const handleEditSubmit = (values: PlantingFormValues) => {
+    if (!editingPlanting) return;
+    updatePlanting({
+      locationId,
+      id: editingPlanting.id,
+      values,
+      successAction: () => {
+        setEditingPlanting(null);
+        loadAreas()(dispatch);
+      },
+    });
+  };
+
   return (
     <>
       <PlantDataTable
@@ -50,9 +82,17 @@ function PlantTable({
         onDelete={(id) => {
           deletePlanting({ locationId, id, updatePlantings });
         }}
+        onEdit={handleEditRow}
         pageSize={8}
       />
       <NewPlanting locationId={locationId} />
+      <PlantingModal
+        visible={Boolean(editingPlanting)}
+        initialValues={editingPlanting}
+        formOptions={{ plantOption: plants }}
+        handleCancel={() => setEditingPlanting(null)}
+        handleFinish={handleEditSubmit}
+      />
     </>
   );
 }
@@ -60,6 +100,7 @@ function PlantTable({
 function mapStateToProps(state: RootState) {
   return {
     plantingList: state.garden.plantings,
+    plants: plantsSelector(state),
   };
 }
 

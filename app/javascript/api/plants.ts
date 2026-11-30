@@ -14,6 +14,19 @@ export const addPlant = (
   });
 };
 
+export const updatePlant = (
+  id: string | number,
+  values: PlantFormValues,
+  successAction: (response: unknown) => void
+): void => {
+  apiRequest({
+    method: 'PATCH',
+    url: routes.UPDATE_PLANT(id),
+    successAction,
+    body: JSON.stringify(values),
+  });
+};
+
 export const deletePlant = (
   id: string | number,
   successAction: (response: unknown) => void

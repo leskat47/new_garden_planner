@@ -13,7 +13,7 @@ function NewPlant({ reloadPlants }: NewPlantProps): React.ReactElement {
     <AddItem<PlantFormValues>
       addAction={addPlant}
       successAction={reloadPlants}
-      buttonText="Create new plant +"
+      buttonText="Add new plant +"
       modalForm={(props) => <PlantModal {...props} />}
     />
   );

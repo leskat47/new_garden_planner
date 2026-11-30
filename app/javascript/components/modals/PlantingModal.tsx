@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Button,
   Dialog,
@@ -12,7 +12,7 @@ import {
   TextField,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import type { Plant, PlantingFormValues } from '../../types/models';
+import type { Plant, Planting, PlantingFormValues } from '../../types/models';
 import type { ModalFormProps } from '../AddItem';
 
 export interface PlantingModalOptions {
@@ -25,13 +25,36 @@ const INITIAL_VALUES: PlantingFormValues = {
   description: '',
 };
 
+function toFormState(planting?: Planting | null): PlantingFormValues {
+  if (!planting) return INITIAL_VALUES;
+  return {
+    date_planted: planting.date_planted || '',
+    plant_id: planting.plant?.id ?? '',
+    description: planting.description || '',
+  };
+}
+
+interface PlantingModalProps
+  extends ModalFormProps<PlantingFormValues, PlantingModalOptions> {
+  initialValues?: Planting | null;
+}
+
 function PlantingModal({
   handleFinish,
   handleCancel,
   visible,
   formOptions,
-}: ModalFormProps<PlantingFormValues, PlantingModalOptions>): React.ReactElement {
-  const [values, setValues] = useState<PlantingFormValues>(INITIAL_VALUES);
+  initialValues = null,
+}: PlantingModalProps): React.ReactElement {
+  const [values, setValues] = useState<PlantingFormValues>(() =>
+    toFormState(initialValues)
+  );
+
+  useEffect(() => {
+    if (visible) {
+      setValues(toFormState(initialValues));
+    }
+  }, [visible, initialValues]);
 
   const resetForm = () => setValues(INITIAL_VALUES);
 
@@ -58,7 +81,9 @@ function PlantingModal({
       fullWidth
       maxWidth="sm"
     >
-      <DialogTitle>Add New Planting...</DialogTitle>
+      <DialogTitle>
+        {initialValues ? 'Edit Planting' : 'Add New Planting'}
+      </DialogTitle>
       <DialogContent>
         <form onSubmit={handleSubmit}>
           <Stack spacing={2} sx={{ mt: 1 }}>

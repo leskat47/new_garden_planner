@@ -44,7 +44,13 @@ module Api
 
       # PATCH/PUT /plants/1
       # PATCH/PUT /plants/1.json
-      def update; end
+      def update
+        if @plant.update(plant_params)
+          render json: @plant
+        else
+          render json: @plant.errors, status: :unprocessable_entity
+        end
+      end
 
       # DELETE /plants/1
       # DELETE /plants/1.json

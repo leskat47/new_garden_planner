@@ -6,6 +6,9 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  IconButton,
+  Menu,
+  MenuItem,
   Paper,
   Table,
   TableBody,
@@ -16,6 +19,7 @@ import {
   TableRow,
   TableSortLabel,
 } from '@mui/material';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import type { Plant } from '../types/models';
 
 type SortableColumn = 'name' | 'exposure' | 'moisture';
@@ -37,6 +41,7 @@ interface PlantDataTableProps {
   dataSource: Plant[];
   deleteText: string;
   onDelete: (id: string | number) => void;
+  onEdit?: (plant: Plant) => void;
   pageSize?: number;
 }
 
@@ -44,6 +49,7 @@ function PlantDataTable({
   dataSource,
   deleteText,
   onDelete,
+  onEdit,
   pageSize = 10,
 }: PlantDataTableProps): React.ReactElement {
   const [orderBy, setOrderBy] = useState<SortableColumn | null>(null);
@@ -52,6 +58,8 @@ function PlantDataTable({
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | number | null>(
     null
   );
+  const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
+  const [activeRow, setActiveRow] = useState<Plant | null>(null);
 
   const handleSort = (columnId: SortableColumn) => {
     if (orderBy === columnId) {
@@ -60,6 +68,33 @@ function PlantDataTable({
       setOrderBy(columnId);
       setOrder('asc');
     }
+  };
+
+  const handleMenuOpen = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    row: Plant
+  ) => {
+    setMenuAnchorEl(event.currentTarget);
+    setActiveRow(row);
+  };
+
+  const handleMenuClose = () => {
+    setMenuAnchorEl(null);
+    setActiveRow(null);
+  };
+
+  const handleEditClick = () => {
+    if (activeRow && onEdit) {
+      onEdit(activeRow);
+    }
+    handleMenuClose();
+  };
+
+  const handleDeleteClick = () => {
+    if (activeRow) {
+      setConfirmDeleteId(activeRow.id);
+    }
+    handleMenuClose();
   };
 
   const sortedRows = useMemo(() => {
@@ -120,13 +155,13 @@ function PlantDataTable({
                 <TableCell>{row.flower_color}</TableCell>
                 <TableCell>{row.description}</TableCell>
                 <TableCell>
-                  <Button
-                    color="error"
+                  <IconButton
+                    aria-label="plant actions"
                     size="small"
-                    onClick={() => setConfirmDeleteId(row.id)}
+                    onClick={(event) => handleMenuOpen(event, row)}
                   >
-                    Delete
-                  </Button>
+                    <MoreHorizIcon />
+                  </IconButton>
                 </TableCell>
               </TableRow>
             ))}
@@ -141,6 +176,21 @@ function PlantDataTable({
         rowsPerPage={pageSize}
         rowsPerPageOptions={[pageSize]}
       />
+      <Menu
+        anchorEl={menuAnchorEl}
+        open={Boolean(menuAnchorEl)}
+        onClose={handleMenuClose}
+      >
+        <MenuItem onClick={handleEditClick} sx={{ fontSize: '0.875rem' }}>
+          Edit
+        </MenuItem>
+        <MenuItem
+          onClick={handleDeleteClick}
+          sx={{ color: 'error.main', fontSize: '0.875rem' }}
+        >
+          Delete
+        </MenuItem>
+      </Menu>
       <Dialog
         open={confirmDeleteId !== null}
         onClose={() => setConfirmDeleteId(null)}
